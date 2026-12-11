@@ -198,6 +198,10 @@ button.kpi:hover { transform: translateY(-3px); }
 .dd { border-radius: var(--r); padding: 20px; background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .dd h2 { font-size: 18px; }
 .dd p { font-size: 14.5px; color: var(--ink-2); }
+.tap { cursor: pointer; transition: transform .3s var(--spring), box-shadow .3s; }
+.tap:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.tap:active { transform: scale(.985); }
+.more { color: var(--accent); font-size: 13px; font-weight: 620; margin-top: auto; }
 .kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 14px; }
 .kv dt { color: var(--ink-3); } .kv dd { margin: 0; overflow-wrap: anywhere; }
 .ddh { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -428,9 +432,9 @@ VIEWS.zentrale = {
     const naechste = aktiv.map((t) => ({ t, n: tage(t.zeitraum && t.zeitraum.fruehester_start) })).filter((x) => x.n != null && x.n >= 0).sort((a, b) => a.n - b.n)[0];
     $('#z-sub').textContent = `Hallo ${S.who}. ${aktiv.length ? aktiv.length + (aktiv.length === 1 ? ' Reise' : ' Reisen') + ' in Planung' : 'Noch keine Reise angelegt'}${naechste ? ', nächster Aufbruch ' + wannMonat(naechste.n) + ' (' + naechste.t.titel + ')' : ''}.`;
     $('#z-kpi').innerHTML = `<button class="kpi" data-act="nav" data-v="reisen"><b>${aktiv.length}</b><span>Reisen aktiv</span></button>
-      <div class="kpi ${vs.length ? 'hot' : ''}"><b>${vs.length}</b><span>Offene Vorschläge</span></div>
-      <div class="kpi ${jobs.length ? 'hot' : ''}"><b>${jobs.length}</b><span>Offene Aufträge</span></div>
-      <div class="kpi"><b>${fr[0] ? (fr[0].n < 0 ? '!' : fr[0].n) : '–'}</b><span>${fr[0] ? 'Tage bis „' + esc(fr[0].titel) + '“' : 'Keine Frist erfasst'}</span></div>`;
+      <button class="kpi ${vs.length ? 'hot' : ''}" ${vs[0] ? `data-act="opentab" data-id="${vs[0].trip}" data-v="uebersicht"` : 'disabled'}><b>${vs.length}</b><span>Offene Vorschläge</span></button>
+      <button class="kpi ${jobs.length ? 'hot' : ''}" data-act="zjobs"><b>${jobs.length}</b><span>Offene Aufträge</span></button>
+      <button class="kpi" ${fr[0] ? `data-act="opentab" data-id="${fr[0].trip.id}" data-v="${fr[0].doc ? 'uebersicht' : 'deepdive'}" ${fr[0].doc ? '' : 'data-dtab="wann"'}` : 'disabled'}><b>${fr[0] ? (fr[0].n < 0 ? '!' : fr[0].n) : '–'}</b><span>${fr[0] ? 'Tage bis „' + esc(fr[0].titel) + '“' : 'Keine Frist erfasst'}</span></button>`;
     if (!S.ready.trips) { $('#z-trips').innerHTML = SKEL; return; }
     $('#z-trips').innerHTML = `<div class="row"><h2>Reisen</h2><span class="sp"></span><button class="btn sm" data-act="nav" data-v="reisen">Alle ansehen</button></div><div class="lane" style="margin-top:8px">${aktiv.length ? aktiv.slice().sort((a, b) => (a.zeitraum?.fruehester_start || '9').localeCompare(b.zeitraum?.fruehester_start || '9')).map((t) => {
       const p = preise(t.id), n = tage(t.zeitraum && t.zeitraum.fruehester_start), ov = vs.filter((v) => v.trip === t.id).length, oj = jobs.filter((x) => x.trip === t.id).length, d = dd(t.id);
@@ -443,7 +447,7 @@ VIEWS.zentrale = {
     $('#z-todo').innerHTML = `<h2>Nächste Schritte</h2><div style="margin-top:6px">${todos.length ? todos.slice(0, 8).map((x) => `<button class="todo lrow" style="padding:12px 0" data-act="opentab" data-id="${x.id}" data-v="${x.tab}" ${x.dtab ? `data-dtab="${x.dtab}"` : ''}><span class="tb">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><span class="meta">${esc(x.s)}</span></span></button>`).join('') : '<p class="meta">Alles erledigt. Neue Schritte erscheinen hier.</p>'}</div>`;
     const done = S.auftraege.filter((x) => x.status === 'erledigt').sort((a, b) => (b.datum || '').localeCompare(a.datum || '')).slice(0, 3);
     const lab = (x) => ART_NAME[x.art] || 'Auftrag', tn = (x) => (trip(x.trip) || {}).titel || 'ohne Reise', ts = (x) => new Date(x.datum).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
-    $('#z-jobs').innerHTML = `<h2>Team</h2><p class="meta" style="margin:2px 0 8px">Das Team arbeitet nur auf Zuruf.</p>${jobs.length ? jobs.map((x) => `<div class="todo"><span class="tb">⏳</span><span class="tx"><b>${lab(x)}: ${esc(tn(x))}</b><span class="meta">angefragt ${ts(x)}</span></span></div>`).join('') : '<p class="meta">Keine offenen Aufträge.</p>'}${done.length ? `<h3 style="margin-top:10px">Zuletzt erledigt</h3>${done.map((x) => `<div class="todo"><span class="tb">✓</span><span class="tx"><b>${lab(x)}: ${esc(tn(x))}</b><span class="meta">${ts(x)}</span></span></div>`).join('')}` : ''}`;
+    $('#z-jobs').innerHTML = `<h2>Team</h2><p class="meta" style="margin:2px 0 8px">Das Team arbeitet nur auf Zuruf.</p>${jobs.length ? jobs.map((x) => `<button class="todo lrow" style="padding:12px 0" ${x.trip && trip(x.trip) ? `data-act="open" data-id="${x.trip}"` : ''}><span class="tb">⏳</span><span class="tx"><b>${lab(x)}: ${esc(tn(x))}</b><span class="meta">angefragt ${ts(x)}</span></span></button>`).join('') : '<p class="meta">Keine offenen Aufträge.</p>'}${done.length ? `<h3 style="margin-top:10px">Zuletzt erledigt</h3>${done.map((x) => `<button class="todo lrow" style="padding:12px 0" ${x.trip && trip(x.trip) ? `data-act="open" data-id="${x.trip}"` : ''}><span class="tb">✓</span><span class="tx"><b>${lab(x)}: ${esc(tn(x))}</b><span class="meta">${ts(x)}</span></span></button>`).join('')}` : ''}`;
   },
 };
 VIEWS.reisen = {
@@ -501,7 +505,7 @@ const DETAIL = {
   },
 };
 const TAB = {};
-const fact = (h, v) => `<div class="fact"><h3>${h}</h3><div>${v || '<span class="meta">–</span>'}</div></div>`;
+const fact = (h, v) => `<div class="fact ${S.rw ? 'tap' : ''}" ${S.rw && S.tripId ? `data-act="edit" data-id="${S.tripId}" role="button" tabindex="0" title="Bearbeiten"` : ''}><h3>${h}</h3><div>${v || '<span class="meta">–</span>'}</div></div>`;
 const tags = (a, no) => (a && a.length ? `<div class="tags">${a.map((x) => `<span class="tag ${no ? 'no' : ''}">${esc(x)}</span>`).join('')}</div>` : '');
 
 TAB.uebersicht = {
@@ -609,6 +613,7 @@ const quelleHtml = (x) => (x.quelle ? `<div class="meta">Quelle: ${/^https?:\/\/
 const unsicherHtml = (x) => (x.unsicher ? '<span class="status warn">unsicher</span>' : '');
 const ddLeer = (t, was) => `<div class="empty"><b>${was} liegt noch nicht vor</b><span>Das Team recherchiert nur auf Zuruf. Mit dem Button legst du einen Auftrag an${S.rw ? ' und weckst die offene Claude-Sitzung' : ''}. Ergebnisse erscheinen hier mit Quelle und Stand.</span>${S.rw ? `<button class="btn primary" data-act="ddsuche" data-id="${t.id}">Deep Dive anfragen</button>` : ''}</div>`;
 const ddListe = (a) => (a && a.length ? `<ul style="margin:6px 0;padding-left:20px">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+const tp = (k, i) => `data-act="ddopen" data-k="${k}" data-i="${i}" role="button" tabindex="0"`;
 const DD = {
   gesundheit(t, d) {
     const g = (d && d.gesundheit) || null;
@@ -616,17 +621,17 @@ const DD = {
     const hinw = `<div class="notice"><span>⚠️</span><span><b>Keine medizinische Beratung.</b> Hier stehen nur Hinweise mit Quelle (Auswärtiges Amt, RKI, STIKO). Alles Markierte „unsicher“ stammt aus Suchergebnissen und wurde auf der Originalseite nicht geprüft. Impfplan bitte mit Reisemedizin oder Kinderarzt klären${kinder.length ? ', besonders für ' + kinder.map((p) => esc(p.name)).join(', ') + ' (' + kinder.map((p) => alter(p) + ' J.').join(', ') + ')' : ''}. Reisemedizin braucht oft 4 bis 6 Wochen Vorlauf.</span></div>`;
     if (!g) return hinw + ddLeer(t, 'Gesundheit und Einreise');
     const ZIEL = { Pflicht: 'bad', Empfohlen: 'warn', Prüfen: 'info', Nachweis: 'info' };
-    const ein = (g.einreise || []).map((e) => `<div class="dd"><div class="ddh"><h2>${esc(e.titel)}</h2><span class="sp"></span>${unsicherHtml(e)}</div><p>${esc(e.text)}</p>${e.fuer ? `<div class="meta">Gilt für: ${esc(e.fuer)}</div>` : ''}${quelleHtml(e)}</div>`).join('');
-    const imp = (g.impfungen || []).map((e) => `<div class="dd"><div class="ddh"><h2>${esc(e.name)}</h2><span class="sp"></span><span class="status ${ZIEL[e.status] || ''}">${esc(e.status || 'Prüfen')}</span>${unsicherHtml(e)}</div><p>${esc(e.text)}</p>${e.fuer ? `<div class="meta">Gilt für: ${esc(e.fuer)}</div>` : ''}${quelleHtml(e)}</div>`).join('');
+    const ein = (g.einreise || []).map((e, i) => `<div class="dd tap" ${tp('einreise', i)}><div class="ddh"><h2>${esc(e.titel)}</h2><span class="sp"></span>${unsicherHtml(e)}</div><p>${esc(e.text)}</p>${e.fuer ? `<div class="meta">Gilt für: ${esc(e.fuer)}</div>` : ''}${quelleHtml(e)}<span class="more">Details ›</span></div>`).join('');
+    const imp = (g.impfungen || []).map((e, i) => `<div class="dd tap" ${tp('impfungen', i)}><div class="ddh"><h2>${esc(e.name)}</h2><span class="sp"></span><span class="status ${ZIEL[e.status] || ''}">${esc(e.status || 'Prüfen')}</span>${unsicherHtml(e)}</div><p>${esc(e.text)}</p>${e.fuer ? `<div class="meta">Gilt für: ${esc(e.fuer)}</div>` : ''}${quelleHtml(e)}<span class="more">Details ›</span></div>`).join('');
     const kd = (g.kind_hinweise || []).length ? `<div class="box"><h2>Besonders für Matteo</h2>${ddListe(g.kind_hinweise)}</div>` : '';
     return `${hinw}${ein ? `<h3 class="sec">Einreise</h3><div class="dd-grid">${ein}</div>` : ''}${imp ? `<h3 class="sec">Impfungen und Vorsorge</h3><div class="dd-grid">${imp}</div>` : ''}${kd}${g.hinweis ? `<div class="soft"><p>${esc(g.hinweis)}</p></div>` : ''}${d.stand ? `<p class="meta">Zuletzt aktualisiert ${dat(d.stand)}</p>` : ''}`;
   },
   alternativen(t, d) {
     const a = (d && d.alternativen) || [];
     if (!a.length) return ddLeer(t, 'Der Vergleich der Alternativen');
-    return `<div class="dd-grid">${a.map((x) => `<div class="dd"><div class="ddh"><h2>${esc(x.ziel)}</h2><span class="sp"></span>${x.fit ? `<span class="status ${x.fit === 'hoch' ? 'ok' : x.fit === 'niedrig' ? 'bad' : 'warn'}">Passung ${esc(x.fit)}</span>` : ''}${unsicherHtml(x)}</div>
+    return `<div class="dd-grid">${a.map((x, i) => `<div class="dd tap" ${tp('alternativen', i)}><div class="ddh"><h2>${esc(x.ziel)}</h2><span class="sp"></span>${x.fit ? `<span class="status ${x.fit === 'hoch' ? 'ok' : x.fit === 'niedrig' ? 'bad' : 'warn'}">Passung ${esc(x.fit)}</span>` : ''}${unsicherHtml(x)}</div>
       <dl class="kv">${x.reisezeit ? `<dt>Reisezeit</dt><dd>${esc(x.reisezeit)}</dd>` : ''}${x.preisrahmen ? `<dt>Preisrahmen</dt><dd>${esc(x.preisrahmen)}</dd>` : ''}${x.anreise ? `<dt>Anreise</dt><dd>${esc(x.anreise)}</dd>` : ''}${x.wetter ? `<dt>Wetter</dt><dd>${esc(x.wetter)}</dd>` : ''}</dl>
-      ${(x.pro || []).length ? `<div><h3>Dafür</h3>${ddListe(x.pro)}</div>` : ''}${(x.contra || []).length ? `<div><h3>Dagegen</h3>${ddListe(x.contra)}</div>` : ''}${quelleHtml(x)}</div>`).join('')}</div>`;
+      ${(x.pro || []).length ? `<div><h3>Dafür</h3>${ddListe(x.pro)}</div>` : ''}${(x.contra || []).length ? `<div><h3>Dagegen</h3>${ddListe(x.contra)}</div>` : ''}${quelleHtml(x)}<span class="more">Details ›</span></div>`).join('')}</div>`;
   },
   aktivitaeten(t, d) {
     const a = (d && d.aktivitaeten) || [];
@@ -636,21 +641,21 @@ const DD = {
     const kats = [...new Set(a.map((x) => x.kategorie).filter(Boolean))];
     return `<div class="chips">${['', ...kats].map((k) => `<button class="chip" data-act="ddkat" data-v="${esc(k)}" aria-pressed="${fk === k}">${esc(k || 'Alle')}</button>`).join('')}</div>${orte.map((o) => {
       const l = a.filter((x) => (x.ort || 'Allgemein') === o && (!fk || x.kategorie === fk)); if (!l.length) return '';
-      return `<h3 class="sec">${esc(o)}</h3><div class="dd-grid">${l.map((x) => `<div class="dd"><div class="ddh"><h2>${esc(x.titel)}</h2><span class="sp"></span>${x.kategorie ? `<span class="tag">${esc(x.kategorie)}</span>` : ''}${unsicherHtml(x)}</div>${x.text ? `<p>${esc(x.text)}</p>` : ''}
-        <dl class="kv">${x.alter ? `<dt>Alter</dt><dd>${esc(x.alter)}</dd>` : ''}${x.dauer ? `<dt>Dauer</dt><dd>${esc(x.dauer)}</dd>` : ''}${x.kosten ? `<dt>Kosten</dt><dd>${esc(x.kosten)}</dd>` : ''}${x.wetter ? `<dt>Wetter</dt><dd>${esc(x.wetter)}</dd>` : ''}${x.oeffnung ? `<dt>Öffnung</dt><dd>${esc(x.oeffnung)}</dd>` : ''}${x.buchung ? `<dt>Buchung</dt><dd>${esc(x.buchung)}</dd>` : ''}</dl>${quelleHtml(x)}</div>`).join('')}</div>`;
+      return `<h3 class="sec">${esc(o)}</h3><div class="dd-grid">${l.map((x) => `<div class="dd tap" ${tp('aktivitaeten', a.indexOf(x))}><div class="ddh"><h2>${esc(x.titel)}</h2><span class="sp"></span>${x.kategorie ? `<span class="tag">${esc(x.kategorie)}</span>` : ''}${unsicherHtml(x)}</div>${x.text ? `<p>${esc(x.text)}</p>` : ''}
+        <dl class="kv">${x.alter ? `<dt>Alter</dt><dd>${esc(x.alter)}</dd>` : ''}${x.dauer ? `<dt>Dauer</dt><dd>${esc(x.dauer)}</dd>` : ''}${x.kosten ? `<dt>Kosten</dt><dd>${esc(x.kosten)}</dd>` : ''}${x.wetter ? `<dt>Wetter</dt><dd>${esc(x.wetter)}</dd>` : ''}${x.oeffnung ? `<dt>Öffnung</dt><dd>${esc(x.oeffnung)}</dd>` : ''}${x.buchung ? `<dt>Buchung</dt><dd>${esc(x.buchung)}</dd>` : ''}</dl>${quelleHtml(x)}<span class="more">Details ›</span></div>`).join('')}</div>`;
     }).join('')}`;
   },
   wann(t, d) {
     const fr = ((d && d.fristen) || []).filter((f) => f.datum).map((f) => ({ ...f, n: tage(f.datum) })).sort((a, b) => a.datum.localeCompare(b.datum));
     const p = S.plan, tg = (p && p.tage) || [], start = t.zeitraum && t.zeitraum.fruehester_start;
     const MARK = { anreise: '✈️', 'rückreise': '✈️', transfer: '🚐', 'check-in': '🛏️', hotel: '🛏️', restaurant: '🍽️' };
-    const frH = fr.length ? `<div class="box"><h2>Fristen und Buchungsfenster</h2><div style="margin-top:6px">${fr.map((f) => `<div class="todo"><span class="tb">${f.n != null && f.n < 0 ? '✓' : '⏰'}</span><span class="tx"><b>${esc(f.titel)}</b><span class="meta">${dat(f.datum)} · ${wann(f.n)}</span>${f.text ? `<div style="font-size:14px">${esc(f.text)}</div>` : ''}${quelleHtml(f)}</span></div>`).join('')}</div></div>` : '';
+    const frH = fr.length ? `<div class="box"><h2>Fristen und Buchungsfenster</h2><div style="margin-top:6px">${fr.map((f, i) => `<div class="todo tap" ${tp('fristen', ((d && d.fristen) || []).indexOf(((d && d.fristen) || []).find((q) => q.datum === f.datum && q.titel === f.titel)))}><span class="tb">${f.n != null && f.n < 0 ? '✓' : '⏰'}</span><span class="tx"><b>${esc(f.titel)}</b><span class="meta">${dat(f.datum)} · ${wann(f.n)}</span>${f.text ? `<div style="font-size:14px">${esc(f.text)}</div>` : ''}${quelleHtml(f)}</span></div>`).join('')}</div></div>` : '';
     const zeit = tg.length ? `<div class="tl">${tg.map((day, i) => {
       const es = (day.eintraege || []).slice().sort((a, b) => (a.zeit || '99').localeCompare(b.zeit || '99'));
       return `<div class="tl-d"><div class="tl-n"><span>${i + 1}</span><small>${start ? dat(addDays(start, i), true) : 'Tag'}</small></div><div class="tl-b">${es.length ? es.map((e) => `<div class="tl-it"><span class="tm">${esc(e.zeit || '')}</span><span>${MARK[String(e.kategorie || '').toLowerCase()] || '•'} <b>${esc(e.titel)}</b>${e.ort ? `<span class="meta"> · ${esc(e.ort)}</span>` : ''}${e.status ? ` <span class="status ${e.status === 'gebucht' ? 'ok' : e.status === 'reserviert' ? 'info' : ''}">${esc(e.status)}</span>` : ''}${e.notiz ? `<div class="meta">${esc(e.notiz)}</div>` : ''}</span></div>`).join('') : '<span class="meta">Noch nichts geplant</span>'}</div></div>`;
     }).join('')}</div>` : `<div class="empty"><b>Noch kein Reiseplan</b><span>Der Zeitstrahl entsteht aus dem Reiseplan.</span>${S.rw ? `<button class="btn" data-act="tab" data-v="plan">Zum Reiseplan</button>` : ''}</div>`;
     const tr = (d && d.transfers) || [];
-    const trH = tr.length ? `<div class="box"><h2>Anreise und Transfers</h2>${tr.map((x) => `<div class="prop"><div class="pt"><b>${esc(x.titel)}</b><span class="meta">${[x.strecke, x.dauer, x.kosten].filter(Boolean).map(esc).join(' · ')}</span>${x.text ? `<div style="font-size:14px">${esc(x.text)}</div>` : ''}${quelleHtml(x)}</div>${unsicherHtml(x)}</div>`).join('')}</div>` : '';
+    const trH = tr.length ? `<div class="box"><h2>Anreise und Transfers</h2>${tr.map((x, i) => `<div class="prop tap" ${tp('transfers', i)}><div class="pt"><b>${esc(x.titel)}</b><span class="meta">${[x.strecke, x.dauer, x.kosten].filter(Boolean).map(esc).join(' · ')}</span>${x.text ? `<div style="font-size:14px">${esc(x.text)}</div>` : ''}${quelleHtml(x)}</div>${unsicherHtml(x)}</div>`).join('')}</div>` : '';
     return `${frH}${trH}${zeit}${!fr.length && !tr.length && !d ? ddLeer(t, 'Fristen und Transfers') : ''}`;
   },
 };
@@ -813,6 +818,26 @@ function entForm(di, ei) {
 function openTrip(id, tab) { S.view = 'reise'; S.tripId = id; S.tab = tab || 'uebersicht'; S.menu = null; watchTrip(id); render(); }
 const A = {
   opentab(el) { openTrip(el.dataset.id, el.dataset.v); if (el.dataset.dtab) { S.dtab = el.dataset.dtab; store.set('dtab', S.dtab); } },
+  ddopen(el) {
+    const t = trip(S.tripId), d = t && dd(t.id); if (!d) return;
+    const k = el.dataset.k, i = +el.dataset.i, g = d.gesundheit || {};
+    const list = { einreise: g.einreise, impfungen: g.impfungen, alternativen: d.alternativen, aktivitaeten: d.aktivitaeten, fristen: d.fristen, transfers: d.transfers }[k] || [];
+    const x = list[i]; if (!x) return;
+    const L = { titel: 'Titel', name: 'Name', status: 'Einstufung', text: 'Beschreibung', fuer: 'Gilt für', ziel: 'Ziel', reisezeit: 'Reisezeit', preisrahmen: 'Preisrahmen', anreise: 'Anreise', wetter: 'Wetter', fit: 'Passung', ort: 'Ort', kategorie: 'Kategorie', alter: 'Alter', dauer: 'Dauer', kosten: 'Kosten', oeffnung: 'Öffnung', buchung: 'Buchung', strecke: 'Strecke', datum: 'Datum' };
+    const rows = Object.keys(L).filter((f) => x[f] != null && x[f] !== '' && f !== 'titel' && f !== 'name' && f !== 'ziel').map((f) => `<dt>${L[f]}</dt><dd>${esc(f === 'datum' ? dat(x[f]) : x[f])}</dd>`).join('');
+    const lst = (n, a) => (a && a.length ? `<div><h3>${n}</h3>${ddListe(a)}</div>` : '');
+    const link = /^https?:\/\//.test(x.link || '') ? `<a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${ico(I.up)}Quelle öffnen</a>` : '';
+    const bl = S.rw && k === 'aktivitaeten' ? `<button class="btn primary" data-act="ddbacklog" data-i="${i}">In den Backlog</button>` : '';
+    const titel = x.titel || x.name || x.ziel || 'Details';
+    dlg.innerHTML = `<div class="dlg-h"><h2 style="flex:1">${esc(titel)}</h2><button type="button" class="btn sm" data-act="close" aria-label="Schließen">✕</button></div><div class="dlg-b">${x.unsicher ? '<div class="notice"><span>⚠️</span><span><b>Unsicher.</b> Aus Suchergebnissen, Originalseite nicht geprüft.</span></div>' : ''}<dl class="kv">${rows}</dl>${lst('Dafür', x.pro)}${lst('Dagegen', x.contra)}${quelleHtml(x)}${(link || bl) ? `<div class="row">${bl}${link}</div>` : ''}</div>`;
+    dlg.showModal();
+  },
+  ddbacklog(el) {
+    const t = trip(S.tripId), d = t && dd(t.id), x = d && (d.aktivitaeten || [])[+el.dataset.i]; if (!x) return;
+    if (S.backlog.some((b) => b.titel === x.titel && (b.trips || []).includes(t.id))) { toast('Schon im Backlog.'); return; }
+    guard(() => db.collection('backlog').add({ typ: 'Aktivität', titel: x.titel, url: /^https?:\/\//.test(x.link || '') ? x.link : '', notiz: [x.ort, x.dauer, x.kosten].filter(Boolean).join(' · '), zusammenfassung: x.text || '', tags: x.kategorie ? [x.kategorie] : [], trips: [t.id], prio: 'mittel', status: 'neu', datum: heute() }), 'Backlog').then((r) => { if (r) { toast('Im Backlog'); dlg.close(); } });
+  },
+  zjobs() { const e = $('#z-jobs'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
   dtab(el) { S.dtab = el.dataset.v; store.set('dtab', S.dtab); render(); },
   ddkat(el) { S.ddkat = el.dataset.v; render(); },
   ddsuche(el) { const t = trip(el.dataset.id); if (t) startSuche(t.id, t.titel, 'Deep Dive: Gesundheit und Einreise, Alternativen, Aktivitäten, Fristen und Transfers', 'deepdive'); },
@@ -977,7 +1002,7 @@ document.addEventListener('drop', (e) => {
   const to = +d.dataset.day, p = clone(planOrEmpty(trip(S.tripId))); const [it] = p.tage[drag.d].eintraege.splice(drag.e, 1); p.tage[to].eintraege.push(it);
   p.tage[to].eintraege.sort((a, b) => (a.zeit || '99').localeCompare(b.zeit || '99')); drag = null; savePlan(p, 'Eintrag „' + it.titel + '“ nach Tag ' + (to + 1) + ' verschoben');
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.menu) { S.menu = null; render(); } });
+document.addEventListener('keydown', (e) => { const r = e.target.closest && e.target.closest('[role=button][data-act]'); if (r && (e.key === 'Enter' || e.key === ' ') && r.tagName !== 'BUTTON') { e.preventDefault(); r.click(); } if (e.key === 'Escape' && S.menu) { S.menu = null; render(); } });
 
 /* ---------- Start ---------- */
 (async function boot() {

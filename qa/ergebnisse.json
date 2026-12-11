@@ -674,7 +674,7 @@
    "A-137"
   ],
   "ok": true,
-  "msg": "Claude wird per Kommentar geweckt: „Jetzt suchen: „Mallorca 2027“ (Reise-ID czgetmso79, Auftrag suche). Wunsch: Mallorca, 2 Er“"
+  "msg": "Claude wird per Kommentar geweckt: „Jetzt suchen: „Mallorca 2027“ (Reise-ID gsqdfolmy9, Auftrag suche). Wunsch: Mallorca, 2 Er“"
  },
  {
   "ids": [
@@ -702,7 +702,7 @@
    "A-137"
   ],
   "ok": true,
-  "msg": "Erneutes „Jetzt suchen“ bei offenem Auftrag legt keinen Doppelauftrag an (Toast: „Das läuft schon (angefragt 18:08). Das Ergebnis erscheint in dieser Reise.“)"
+  "msg": "Erneutes „Jetzt suchen“ bei offenem Auftrag legt keinen Doppelauftrag an (Toast: „Das läuft schon (angefragt 19:00). Das Ergebnis erscheint in dieser Reise.“)"
  },
  {
   "ids": [
@@ -830,7 +830,7 @@
    "A-017"
   ],
   "ok": true,
-  "msg": "Hover-Effekt hebt Kachel an (none → matrix(1, 0, 0, 1, 0, -4))"
+  "msg": "Hover-Effekt hebt Kachel an (none → matrix(1, 0, 0, 1, 0, -4.00015))"
  },
  {
   "ids": [
@@ -1082,7 +1082,7 @@
    "A-128"
   ],
   "ok": true,
-  "msg": "Startseite mit 20 Reisen und 100 Preisen: 0.19 s (Lokaltest ohne Netz, Datenbankzugriff simuliert)"
+  "msg": "Startseite mit 20 Reisen und 100 Preisen: 0.22 s (Lokaltest ohne Netz, Datenbankzugriff simuliert)"
  },
  {
   "ids": [
