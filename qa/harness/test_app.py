@@ -21,7 +21,7 @@ def ok(ids, cond, msg):
     print(('PASS ' if cond else 'FAIL ') + ','.join(ids) + ' ' + msg)
 
 
-def new_page(b, w=1440, h=900, scheme='light', init=None, seed=None):
+def new_page(b, w=1440, h=900, scheme='light', init=None, seed=None, zentrale=False):
     ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme)
     ctx.route(re.compile(r'^https?://'), lambda r: r.abort())  # kein Netz: Schrift fällt auf Systemschrift zurück
     pg = ctx.new_page()
@@ -34,6 +34,9 @@ def new_page(b, w=1440, h=900, scheme='light', init=None, seed=None):
     if seed:
         pg.evaluate('(s) => window.__db._seed(s)', seed)
     pg.wait_for_timeout(250)
+    if not zentrale:  # Startansicht ist die Zentrale; die bisherigen Tests starten in „Reisen“
+        pg.evaluate("() => { const b = document.querySelector('[data-act=nav][data-v=reisen]'); if (b) b.click(); }")
+        pg.wait_for_timeout(200)
     return ctx, pg
 
 
@@ -93,7 +96,7 @@ def submit(pg):
 
 def main():
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=glob.glob('/opt/pw-browsers/chromium-*/chrome-linux/chrome')[0], args=['--no-sandbox'])
+        b = p.chromium.launch(executable_path=(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome') or glob.glob('/opt/pw-browsers/chromium-*/chrome-linux/chrome'))[0], args=['--no-sandbox'])
 
         # ---------- Leere Startseite, Fehlerzustände, Nur-Lesen ----------
         ctx, pg = new_page(b)
@@ -168,7 +171,7 @@ def main():
         det = pg.inner_text('#main')
         ok('A-053', 'Offen: Budget richtet sich nach dem Angebot' in det, 'Reise ohne Budget zeigt „Offen: Budget richtet sich nach dem Angebot“')
         ok(['A-064', 'A-065', 'A-066', 'A-067'], 'familie reichel' in det.lower() and '5.000' in det and 'familie freund' in det.lower() and 'pool und kinderclub' in det.lower() and 'anteil nach budget' in det.lower(), 'Gruppenreise: Haushalte, Budgets, Wünsche, Kostenaufteilung sichtbar')
-        ok('A-036', [t.strip() for t in pg.eval_on_selector_all('#dtabs button', 'e=>e.map(x=>x.innerText)')][:5] == ['Übersicht', 'Angebote', 'Reiseplan', 'Backlog', 'Verlauf'], 'Detail-Tabs: %s' % pg.eval_on_selector_all('#dtabs button', 'e=>e.map(x=>x.innerText.trim())'))
+        ok('A-036', [t.strip() for t in pg.eval_on_selector_all('#dtabs button', 'e=>e.map(x=>x.innerText)')][:6] == ['Übersicht', 'Deep Dive', 'Angebote', 'Reiseplan', 'Backlog', 'Verlauf'], 'Detail-Tabs: %s' % pg.eval_on_selector_all('#dtabs button', 'e=>e.map(x=>x.innerText.trim())'))
         ok('A-056', pg.evaluate("() => document.documentElement.scrollWidth <= document.documentElement.clientWidth"), 'Langer Titel erzeugt kein horizontales Scrollen (Detail)')
         pg.screenshot(path=os.path.join(SHOTS, '03-detail.png'))
 
@@ -418,7 +421,7 @@ def main():
         ok('A-024', '↓' in ca and '↑' in pg.inner_text('.card:has([data-id=tb])'), 'Trend: Tal ↓ (800→700), Rom ↑ (300→350)')
         ok('A-025', 'Letzter Check' in ca and '2026' in ca, 'Datum des letzten Checks')
         ok('A-037', pg.query_selector('.card:has([data-id=ta]) svg.spark') is not None, 'Preisverlauf-Kurve in der Kachel')
-        ok(['A-017', 'A-135'], pg.eval_on_selector('.card .img', 'e => getComputedStyle(e).borderRadius') in ('16px',) and pg.eval_on_selector('.card .img', 'e=>e.getBoundingClientRect().height/e.getBoundingClientRect().width') > 0.7, 'Abgerundete Bildfläche 4:3 mit 16px Radius')
+        ok(['A-017', 'A-135'], pg.eval_on_selector('.card .img', 'e => getComputedStyle(e).borderRadius') in ('22px',) and pg.eval_on_selector('.card .img', 'e=>e.getBoundingClientRect().height/e.getBoundingClientRect().width') > 0.7, 'Abgerundete Bildfläche 4:3 mit 22px Radius')
         tr0 = pg.eval_on_selector('.card:has([data-id=tb])', 'e=>getComputedStyle(e).transform')
         pg.hover('.card:has([data-id=tb]) .img'); pg.wait_for_timeout(350)
         tr1 = pg.eval_on_selector('.card:has([data-id=tb])', 'e=>getComputedStyle(e).transform')
@@ -440,7 +443,7 @@ def main():
         ok('A-030', order2[0] == '[TEST] Skiurlaub', 'Sortierung nach Reisedatum: %s' % order2)
         pg.select_option('#f-sort', 'updated'); pg.wait_for_timeout(200)
         ok('A-030', pg.eval_on_selector_all('#grid .c-title', 'e=>e.map(x=>x.innerText)')[0] == '[TEST] Sommer 2027', 'Sortierung nach zuletzt aktualisiert')
-        pg.reload(); pg.wait_for_function('window.__db !== undefined'); pg.evaluate('(s) => window.__db._seed(s)', seed); pg.wait_for_timeout(300)
+        pg.reload(); pg.wait_for_function('window.__db !== undefined'); pg.evaluate('(s) => window.__db._seed(s)', seed); pg.wait_for_timeout(300); pg.click('[data-act=nav][data-v=reisen]'); pg.wait_for_selector('#f-sort')
         ok('A-130', pg.input_value('#f-sort') == 'updated' and pg.eval_on_selector_all('#f-status .chip[aria-pressed=true]', 'e=>e.map(x=>x.innerText)') == ['Alle'], 'Filter und Sortierung werden nach dem Neuladen gemerkt')
         # Kachelmenü
         pg.click('[data-act=menu][data-id=tb]'); pg.wait_for_timeout(150)
@@ -517,7 +520,7 @@ def main():
         ctx = b.new_context(viewport={'width': 1440, 'height': 900}); ctx.route(re.compile(r'^https?://'), lambda r: r.abort()); pg = ctx.new_page()
         pg.add_init_script('window.__SEED__=' + json.dumps(big))
         t0 = time.time(); pg.goto(PAGE); pg.wait_for_function('window.__db !== undefined')
-        pg.evaluate('window.__db._seed(window.__SEED__)')
+        pg.evaluate('window.__db._seed(window.__SEED__)'); pg.wait_for_selector('[data-act=nav][data-v=reisen]'); pg.click('[data-act=nav][data-v=reisen]')
         pg.wait_for_function("document.querySelectorAll('#grid .grid > .card:not(.new-card)').length === 20", timeout=10000)
         dt = time.time() - t0
         ok('A-128', dt < 2.0, 'Startseite mit 20 Reisen und 100 Preisen: %.2f s (Lokaltest ohne Netz, Datenbankzugriff simuliert)' % dt)

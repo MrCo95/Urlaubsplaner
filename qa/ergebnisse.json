@@ -276,7 +276,7 @@
    "A-036"
   ],
   "ok": true,
-  "msg": "Detail-Tabs: ['Übersicht', 'Angebote', 'Reiseplan', 'Backlog', 'Verlauf']"
+  "msg": "Detail-Tabs: ['Übersicht', 'Deep Dive', 'Angebote', 'Reiseplan', 'Backlog', 'Verlauf']"
  },
  {
   "ids": [
@@ -674,7 +674,7 @@
    "A-137"
   ],
   "ok": true,
-  "msg": "Claude wird per Kommentar geweckt: „Jetzt suchen: „Mallorca 2027“ (Reise-ID qgpdko4o5z, Auftrag suche). Wunsch: Mallorca, 2 Er“"
+  "msg": "Claude wird per Kommentar geweckt: „Jetzt suchen: „Mallorca 2027“ (Reise-ID czgetmso79, Auftrag suche). Wunsch: Mallorca, 2 Er“"
  },
  {
   "ids": [
@@ -702,7 +702,7 @@
    "A-137"
   ],
   "ok": true,
-  "msg": "Erneutes „Jetzt suchen“ bei offenem Auftrag legt keinen Doppelauftrag an (Toast: „Das läuft schon (angefragt 15:25). Das Ergebnis erscheint in dieser Reise.“)"
+  "msg": "Erneutes „Jetzt suchen“ bei offenem Auftrag legt keinen Doppelauftrag an (Toast: „Das läuft schon (angefragt 18:08). Das Ergebnis erscheint in dieser Reise.“)"
  },
  {
   "ids": [
@@ -823,14 +823,14 @@
    "A-135"
   ],
   "ok": true,
-  "msg": "Abgerundete Bildfläche 4:3 mit 16px Radius"
+  "msg": "Abgerundete Bildfläche 4:3 mit 22px Radius"
  },
  {
   "ids": [
    "A-017"
   ],
   "ok": true,
-  "msg": "Hover-Effekt hebt Kachel an (none → matrix(1, 0, 0, 1, 0, -3))"
+  "msg": "Hover-Effekt hebt Kachel an (none → matrix(1, 0, 0, 1, 0, -4))"
  },
  {
   "ids": [
@@ -984,7 +984,7 @@
    "A-016"
   ],
   "ok": true,
-  "msg": "Desktop: 4 Spalten"
+  "msg": "Desktop: 3 Spalten"
  },
  {
   "ids": [
@@ -1040,7 +1040,7 @@
    "A-005"
   ],
   "ok": true,
-  "msg": "Dunkelmodus folgt System (rgb(22, 21, 20))"
+  "msg": "Dunkelmodus folgt System (rgb(0, 0, 0))"
  },
  {
   "ids": [
@@ -1054,7 +1054,7 @@
    "A-005"
   ],
   "ok": true,
-  "msg": "Dunkelmodus folgt System (rgb(22, 21, 20))"
+  "msg": "Dunkelmodus folgt System (rgb(0, 0, 0))"
  },
  {
   "ids": [
@@ -1068,7 +1068,7 @@
    "A-131"
   ],
   "ok": true,
-  "msg": "Fokusrahmen sichtbar bei Tastaturbedienung (solid 2px)"
+  "msg": "Fokusrahmen sichtbar bei Tastaturbedienung (solid 3px)"
  },
  {
   "ids": [
@@ -1082,7 +1082,7 @@
    "A-128"
   ],
   "ok": true,
-  "msg": "Startseite mit 20 Reisen und 100 Preisen: 0.12 s (Lokaltest ohne Netz, Datenbankzugriff simuliert)"
+  "msg": "Startseite mit 20 Reisen und 100 Preisen: 0.19 s (Lokaltest ohne Netz, Datenbankzugriff simuliert)"
  },
  {
   "ids": [

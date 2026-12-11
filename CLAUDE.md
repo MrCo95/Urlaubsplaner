@@ -7,13 +7,15 @@ Lies bei jedem Start diese Datei und `BACKLOG.md`.
 ## Wo die Daten liegen
 - **Die App** läuft online als privater Artifact-Link: https://claude.ai/artifact/92MSpqUCs1n142JsRGzEZZ . Quelle: `app/urlaubs-team.html`. Die Daten liegen in der Artifact-Datenbank der App. Claude liest und schreibt sie mit dem Tool `ArtifactData` (url wie oben).
 - **Lesbarer Spiegel im Repo** (auf Zuruf aktualisiert mit `scripts/spiegel.py`): `data/trips.json`, `data/travelers.json`, `data/backlog.json`, `data/price_history.json`, `data/plans/<reise-id>.json`, `BACKLOG.md`, `digests/`.
-- Sammlungen in der Datenbank: `trips` (mit `trips/<id>/versions`), `travelers`, `plans/<reise-id>`, `backlog`, `prices`, `digests`, `vorschlaege` (Optimieren), `auftraege` (Aufträge aus der App an das Team).
+- Sammlungen in der Datenbank: `trips` (mit `trips/<id>/versions`), `travelers`, `plans/<reise-id>`, `backlog`, `prices`, `digests`, `vorschlaege` (Optimieren), `auftraege` (Aufträge aus der App an das Team), `deepdive/<reise-id>` (Deep Dive je Reise, siehe unten).
 - `legacy/`: erster Streamlit-Prototyp, nicht mehr in Gebrauch.
 
 ## Arbeitsweise
 - **Das Team sucht nur auf Zuruf.** Keine eigenständigen Checks, keine geplanten Aufgaben ohne Anweisung. Ausnahme gibt es nicht.
-- Die App legt Aufträge in `auftraege` ab (art: `suche`, `optimieren`, `freitext`, plan, plan-freitext, backlog). Bei „Optimiere <Reise>“, „Suche für <Reise>“ oder „Arbeite die Aufträge ab“: offene Aufträge lesen, bearbeiten, auf `erledigt` setzen.
+- Die App legt Aufträge in `auftraege` ab (art: `suche`, `optimieren`, `freitext`, `deepdive`, plan, plan-freitext, backlog). Bei „Optimiere <Reise>“, „Suche für <Reise>“ oder „Arbeite die Aufträge ab“: offene Aufträge lesen, bearbeiten, auf `erledigt` setzen.
 - **Jetzt suchen:** Die Suchleiste auf der Startseite legt eine Reise an (Status Recherche, `suchwunsch` = Text, Budget aus „… €“) und beauftragt die Suche. „Jetzt suchen“ (Detail, Kachelmenü) und „Optimieren“ legen ebenfalls einen Auftrag an und senden zusätzlich einen Kommentar an Claude (`sendToClaude`). Kommt ein Turn „[Artifact comment sent to Claude]“ mit „Jetzt suchen: … (Reise-ID …)“: das ist Martins Zuruf. Dann: offene Aufträge dieser Reise lesen, mit WebSearch suchen, Preise, Digest und Vorschläge nach den Regeln unten ablegen, Auftrag auf `erledigt`, kurz im Kommentar-Thread antworten (ArtifactComments). Ohne offene Sitzung bleibt es beim Auftrag: Martin sagt dann im Chat „Suche für <Reise>“.
+- **Deep Dive (Dokument `deepdive/<reise-id>`):** Der Tab „Deep Dive“ je Reise zeigt Gesundheit, Alternativen, Aktivitäten, Wann/Wo/Wie. Das Team füllt ihn auf Zuruf (Auftrag `deepdive`, Button „Deep Dive anfragen“). Felder: `stand`; `gesundheit {einreise[{titel,text,fuer,quelle,link,datum,unsicher}], impfungen[{name,status:'Pflicht'|'Empfohlen'|'Prüfen',text,fuer,quelle,link,datum,unsicher}], kind_hinweise[], hinweis}`; `alternativen[{ziel,reisezeit,preisrahmen,anreise,wetter,pro[],contra[],fit:'hoch'|'mittel'|'niedrig',quelle,unsicher}]`; `aktivitaeten[{titel,ort,kategorie,text,alter,dauer,kosten,wetter,oeffnung,buchung,link,quelle,unsicher}]`; `fristen[{datum,titel,text,quelle}]`; `transfers[{titel,strecke,dauer,kosten,text,quelle,unsicher}]`. Zeitstrahl „Wann/Wo/Wie“ kommt aus dem Reiseplan. Gesundheit: nur Hinweise mit Quelle (RKI, STIKO, Auswärtiges Amt), keine medizinische Beratung, Suchergebnisse ohne Originalprüfung immer `unsicher`, Hinweis auf Reisemedizin/Kinderarzt bleibt.
+- **Steuerzentrale:** Startseite der App („Zentrale“) rechnet sich aus `trips`, `auftraege`, `vorschlaege`, `deepdive` und den Dokumentfristen der Mitreisenden. Sie hat keine eigenen Daten.
 - Optimieren: höchstens 3 Vorschläge als Dokumente in `vorschlaege` (trip, titel, effekt, begruendung, quelle, stand, status `offen`, optional `aenderung` als Feldwerte der Reise). Nichts an der Reise ändern, bevor Martin in der App annimmt.
 - Änderungen an Reisen immer mit Versionseintrag in `trips/<id>/versions` (wer: „Team (Claude)“, was, vorher, nachher).
 - Backlog: neue Links mit WebFetch prüfen, in zwei Sätzen in `zusammenfassung` zusammenfassen, Preis und Verfügbarkeit notieren, tote Links markieren. Impulse (3 pro Monat auf Zuruf) als Einträge mit `impuls: true` anlegen.
@@ -43,7 +45,7 @@ Wird aus den Daumen-Bewertungen der Impulse gepflegt (Backlog-Einträge mit `imp
 Siehe `team/`: Scout, Preis-Jäger, Planer, Buchungs-Assistent.
 
 ## Prüfung und bekannte Grenzen (QA 18.10.2026)
-- Bericht: `qa/QA-BERICHT.md`, Anforderungen `qa/anforderungen.md`, Wiederholung `qa/regressionstests.md`. Testbefehle: `python3 qa/harness/make_page.py && python3 qa/harness/test_app.py`, `python3 qa/check_daten.py`.
+- Bericht: `qa/QA-BERICHT.md`, Anforderungen `qa/anforderungen.md`, Wiederholung `qa/regressionstests.md`. Testbefehle: `python3 qa/harness/make_page.py && python3 qa/harness/test_app.py && python3 qa/harness/test_neu.py` (Playwright für Python nötig: `pip install playwright`), `python3 qa/check_daten.py`.
 - Die App ruft keine Fremdseiten ab: Titel und Kurzfassung neuer Links liefert das Team auf Zuruf.
 - Das Team erreicht in dieser Umgebung keine Fremdhosts (WebFetch und curl gesperrt), nur WebSearch. Zusammenfassungen aus Suchergebnissen als solche kennzeichnen.
 - Für Sommer 2027 gibt es noch keine konkreten Preise. Nichts erfinden, nur Referenzen und „unsicher“.

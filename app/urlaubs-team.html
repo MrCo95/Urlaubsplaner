@@ -1,160 +1,166 @@
 <title>Urlaubs-Team</title>
+<meta name="claude:search" content="Privater Reiseplaner für die Familie: Steuerzentrale mit allen Reisen, Angebote und Preisverlauf, Reiseplan, Backlog sowie ein Deep Dive je Reise mit Gesundheit und Einreise, Alternativen, Aktivitäten und Zeitplan. Hell und dunkel, Apple-nahes Design. Ähnlich wie Wanderlog oder TripIt.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: Kopfleiste mit Reiter, darunter Filter und ein Kachelraster (eine Kachel = eine Reise); Detailansicht mit Tabs. Airbnb-nahe Ruhe: viel Weißraum, große Bildfläche, abgerundete Kacheln. */
+/* Layout: schwebende Glas-Leiste mit Reitern, große Titel, viel Weißraum. Karten mit weichem Verlauf, segmentierte Tabs, gruppierte Listen. Look: iOS/macOS-nah, hell und dunkel. */
 :root {
-  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --bg: #ffffff; --soft: #f7f6f3; --line: #e8e5df; --line-2: #d6d2ca;
-  --ink: #232220; --ink-2: #5d5a55; --ink-3: #6a665f;
-  --accent: #c4263f; --accent-ink: #ffffff; --accent-soft: #fdeaee;
-  --ok: #17794b; --ok-soft: #e1f3e9; --warn: #8f5a07; --warn-soft: #fbefd2; --bad: #b3312b; --bad-soft: #fae2e0; --info: #1d5fa8; --info-soft: #e2edf9; --idle: #5d5a55; --idle-soft: #eeece8;
-  --shadow: 0 1px 2px rgba(30,25,20,.06), 0 6px 20px rgba(30,25,20,.07);
-  --shadow-hover: 0 2px 4px rgba(30,25,20,.08), 0 14px 34px rgba(30,25,20,.14);
-  --r: 16px; --r-s: 10px;
+  --font: "Figtree", ui-rounded, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --bg: #f5f5f7; --card: #ffffff; --soft: #efeff3; --line: rgba(60,60,67,.14); --line-2: rgba(60,60,67,.26);
+  --ink: #1d1d1f; --ink-2: #4a4a4f; --ink-3: #6e6e73;
+  --accent: #0a74e6; --accent-ink: #ffffff; --accent-soft: #e6f0fd;
+  --glass: rgba(245,245,247,.72);
+  --ok: #19794a; --ok-soft: #e0f4e8; --warn: #96600a; --warn-soft: #fcefd3; --bad: #c0352d; --bad-soft: #fde4e2; --info: #1d5fa8; --info-soft: #e3eefb; --idle: #55555a; --idle-soft: #ececf0;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  --shadow-hover: 0 2px 6px rgba(0,0,0,.06), 0 18px 44px rgba(0,0,0,.14);
+  --r: 22px; --r-s: 12px; --spring: cubic-bezier(.2,.9,.25,1.15);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #161514; --soft: #1f1e1c; --line: #34312d; --line-2: #4a4641;
-    --ink: #f3f0ec; --ink-2: #bdb8b1; --ink-3: #9d988f;
-    --accent: #ff6279; --accent-ink: #2a0a10; --accent-soft: #3a1b22;
-    --ok: #6bd6a3; --ok-soft: #173a2b; --warn: #eab75a; --warn-soft: #3b2e12; --bad: #ff948b; --bad-soft: #43201e; --info: #7db6f0; --info-soft: #1a2f47; --idle: #bdb8b1; --idle-soft: #2a2825;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3); --shadow-hover: 0 2px 4px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.45);
+    --bg: #000000; --card: #1c1c1e; --soft: #2c2c2e; --line: rgba(235,235,245,.14); --line-2: rgba(235,235,245,.28);
+    --ink: #f5f5f7; --ink-2: #c7c7cc; --ink-3: #98989f;
+    --accent: #4aa3ff; --accent-ink: #00152b; --accent-soft: #11263d; --glass: rgba(20,20,22,.72);
+    --ok: #5fd89a; --ok-soft: #123524; --warn: #f0bd62; --warn-soft: #3a2c10; --bad: #ff8c84; --bad-soft: #43201e; --info: #7db6f0; --info-soft: #172c45; --idle: #c7c7cc; --idle-soft: #2c2c2e;
+    --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.4); --shadow-hover: 0 2px 6px rgba(0,0,0,.6), 0 18px 44px rgba(0,0,0,.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #161514; --soft: #1f1e1c; --line: #34312d; --line-2: #4a4641;
-  --ink: #f3f0ec; --ink-2: #bdb8b1; --ink-3: #9d988f;
-  --accent: #ff6279; --accent-ink: #2a0a10; --accent-soft: #3a1b22;
-  --ok: #6bd6a3; --ok-soft: #173a2b; --warn: #eab75a; --warn-soft: #3b2e12; --bad: #ff948b; --bad-soft: #43201e; --info: #7db6f0; --info-soft: #1a2f47; --idle: #bdb8b1; --idle-soft: #2a2825;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3); --shadow-hover: 0 2px 4px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.45);
+  --bg: #000000; --card: #1c1c1e; --soft: #2c2c2e; --line: rgba(235,235,245,.14); --line-2: rgba(235,235,245,.28);
+  --ink: #f5f5f7; --ink-2: #c7c7cc; --ink-3: #98989f;
+  --accent: #4aa3ff; --accent-ink: #00152b; --accent-soft: #11263d; --glass: rgba(20,20,22,.72);
+  --ok: #5fd89a; --ok-soft: #123524; --warn: #f0bd62; --warn-soft: #3a2c10; --bad: #ff8c84; --bad-soft: #43201e; --info: #7db6f0; --info-soft: #172c45; --idle: #c7c7cc; --idle-soft: #2c2c2e;
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.4); --shadow-hover: 0 2px 6px rgba(0,0,0,.6), 0 18px 44px rgba(0,0,0,.6);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font: 15px/1.5 var(--font); color: var(--ink); background: var(--bg); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; min-height: 100vh; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bg); }
+body { margin: 0; font: 15px/1.5 var(--font); color: var(--ink); background: var(--bg); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 72px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 h1, h2, h3, p { margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
-h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
-h2 { font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
-h3 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08; font-weight: 750; letter-spacing: -.035em; }
+h2 { font-size: 21px; font-weight: 680; letter-spacing: -.02em; }
+h3 { font-size: 12.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
-a { color: var(--accent); }
-.wrap { max-width: 1240px; margin: 0 auto; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 10px; }
 .ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-/* Kopf */
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 12px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); }
-.bar-in { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
-.brand { font-weight: 700; font-size: 19px; letter-spacing: -.02em; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-.nav { display: flex; gap: 4px; margin-left: auto; }
-.nav button { border: 0; background: none; padding: 12px 14px; font-weight: 550; color: var(--ink-2); border-bottom: 2px solid transparent; }
-.nav button[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+/* Kopf: Glas */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); border-bottom: .5px solid var(--line); }
+.bar-in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; }
+.brand { font-weight: 720; font-size: 17px; letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.brand .ico { color: var(--accent); }
+.nav { display: flex; gap: 2px; margin-left: auto; padding: 3px; border-radius: 999px; background: var(--soft); overflow-x: auto; max-width: 100%; }
+.nav button { border: 0; background: none; padding: 7px 15px; font-weight: 600; font-size: 14px; color: var(--ink-2); border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+.nav button[aria-current="page"] { color: var(--ink); background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
 .nav button:hover { color: var(--ink); }
-main { padding-top: 28px; }
-.page { animation: in .25s ease-out; }
-@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main { padding-top: 32px; }
+.page { animation: in .4s var(--spring); }
+@keyframes in { from { opacity: 0; transform: translateY(10px) scale(.992); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
 
 /* Filter */
-.filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 20px 0 24px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { padding: 7px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--ink-2); font-weight: 550; font-size: 14px; }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.field-s { padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--bg); min-width: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 22px 0 26px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 3px; border-radius: 999px; background: var(--soft); }
+.chip { padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font-weight: 600; font-size: 13.5px; transition: background .2s, color .2s; }
+.chip[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.field-s { padding: 8px 14px; border: 0; border-radius: 999px; background: var(--soft); min-width: 0; }
 .filters .grow { flex: 1 1 200px; }
 
 /* Suchleiste */
-.sbar { display: flex; align-items: center; gap: 8px; margin: 16px 0 4px; padding: 6px 6px 6px 22px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); box-shadow: var(--shadow); max-width: 820px; }
-.sbar:focus-within { border-color: var(--accent); }
+.sbar { display: flex; align-items: center; gap: 8px; margin: 22px 0 4px; padding: 7px 7px 7px 24px; border: 0; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); max-width: 820px; transition: box-shadow .25s; }
+.sbar:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent), var(--shadow); }
 .sbar input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font-size: 16px; padding: 10px 0; }
 .sbar .btn { border-radius: 999px; padding: 11px 22px; white-space: nowrap; }
 .sbar .short { display: none; }
-@media (max-width: 560px) { .sbar { padding-left: 16px; } .sbar .long { display: none; } .sbar .short { display: inline; } .sbar .btn { padding: 10px 16px; } }
+@media (max-width: 560px) { .sbar { padding-left: 18px; } .sbar .long { display: none; } .sbar .short { display: inline; } .sbar .btn { padding: 10px 16px; } }
 
 /* Kacheln */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 28px 20px; }
-.card { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--r); background: var(--bg); text-align: left; padding: 0; border: 0; transition: transform .18s ease; }
-.card:hover { transform: translateY(-3px); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 30px 22px; }
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--r); background: transparent; text-align: left; padding: 0; border: 0; transition: transform .35s var(--spring); }
+.card:hover { transform: translateY(-4px); }
 .card:hover .img { box-shadow: var(--shadow-hover); }
-.img { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r); display: grid; place-items: center; font-size: 56px; box-shadow: var(--shadow); transition: box-shadow .18s; overflow: hidden; }
+.img { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r); display: grid; place-items: center; font-size: 60px; box-shadow: var(--shadow); transition: box-shadow .35s; overflow: hidden; isolation: isolate; }
+.img::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 90% at 85% 5%, rgba(255,255,255,.45), transparent 55%), radial-gradient(90% 70% at 10% 100%, rgba(0,0,0,.22), transparent 60%); }
 .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.badge { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 650; background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.badge { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 650; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); }
 .badge.s-Beobachten { color: var(--warn); } .badge.s-Buchungsreif { color: var(--ok); } .badge.s-Gebucht { color: var(--ok); } .badge.s-Recherche { color: var(--info); }
-.kebab { position: absolute; right: 10px; top: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--bg); display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
-.menu { position: absolute; right: 10px; top: 48px; z-index: 5; min-width: 180px; padding: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-hover); }
-.menu button { display: block; width: 100%; padding: 9px 12px; border: 0; background: none; border-radius: 8px; text-align: left; }
+.kebab { position: absolute; right: 10px; top: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); display: grid; place-items: center; }
+.menu { position: absolute; right: 10px; top: 48px; z-index: 5; min-width: 190px; padding: 6px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow-hover); animation: in .22s var(--spring); }
+.menu button { display: block; width: 100%; padding: 10px 12px; border: 0; background: none; border-radius: 10px; text-align: left; }
 .menu button:hover { background: var(--soft); }
-.open-card { all: unset; cursor: pointer; display: block; padding-top: 12px; }
-.open-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
-.c-title { font-weight: 650; font-size: 16px; overflow-wrap: anywhere; }
+.open-card { all: unset; cursor: pointer; display: block; padding-top: 14px; }
+.open-card:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 10px; }
+.c-title { font-weight: 680; font-size: 17px; letter-spacing: -.015em; overflow-wrap: anywhere; }
 .c-sub { color: var(--ink-2); font-size: 14px; overflow-wrap: anywhere; }
 .c-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-.price { font-weight: 650; }
+.price { font-weight: 680; font-variant-numeric: tabular-nums; }
 .price small { font-weight: 400; color: var(--ink-3); }
-.trend { font-weight: 650; font-size: 13px; padding: 1px 7px; border-radius: 999px; }
+.trend { font-weight: 650; font-size: 13px; padding: 1px 8px; border-radius: 999px; }
 .trend.down { background: var(--ok-soft); color: var(--ok); } .trend.up { background: var(--bad-soft); color: var(--bad); } .trend.flat { background: var(--idle-soft); color: var(--idle); }
 .meta { color: var(--ink-3); font-size: 13px; }
-.new-card .img { background: var(--soft); border: 2px dashed var(--line-2); box-shadow: none; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--ink-2); font-size: 15px; font-weight: 600; }
-.new-card .img .plus { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.new-card .img { background: var(--soft); box-shadow: none; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--ink-2); font-size: 15px; font-weight: 600; }
+.new-card .img::after { display: none; }
+.new-card .img .plus { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
 .avatars { display: flex; }
 .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; border: 2px solid var(--bg); margin-left: -7px; }
 .av:first-child { margin-left: 0; }
 .spark { color: var(--ink-3); }
 
 /* Allgemein */
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--r-s); border: 1px solid var(--line-2); background: var(--bg); font-weight: 600; text-decoration: none; color: var(--ink); }
-.btn:hover { background: var(--soft); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.primary:hover { filter: brightness(1.07); }
-.btn.sm { padding: 5px 11px; font-size: 13.5px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 0; background: var(--soft); font-weight: 620; text-decoration: none; color: var(--ink); transition: transform .2s var(--spring), filter .2s, background .2s; }
+.btn:hover { filter: brightness(.96); text-decoration: none; } .btn:active { transform: scale(.97); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.sm { padding: 6px 13px; font-size: 13.5px; }
 .btn.danger { color: var(--bad); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.box { border: 1px solid var(--line); border-radius: var(--r); padding: 20px; background: var(--bg); }
-.soft { background: var(--soft); border-radius: var(--r); padding: 20px; }
-.empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 44px 20px; color: var(--ink-2); border: 1px dashed var(--line-2); border-radius: var(--r); }
-.empty b { color: var(--ink); font-size: 17px; }
+.box { border-radius: var(--r); padding: 22px; background: var(--card); box-shadow: var(--shadow); }
+.soft { background: var(--soft); border-radius: 18px; padding: 20px; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 48px 20px; color: var(--ink-2); background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); }
+.empty b { color: var(--ink); font-size: 18px; letter-spacing: -.01em; }
 .status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 650; background: var(--idle-soft); color: var(--idle); }
 .status.ok { background: var(--ok-soft); color: var(--ok); } .status.warn { background: var(--warn-soft); color: var(--warn); } .status.bad { background: var(--bad-soft); color: var(--bad); } .status.info { background: var(--info-soft); color: var(--info); }
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .sp { flex: 1; }
-.back { border: 0; background: none; color: var(--ink-2); font-weight: 600; padding: 0; display: inline-flex; gap: 6px; align-items: center; margin-bottom: 14px; }
-.hero { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 20px; }
-.hero .img { width: 200px; aspect-ratio: 4/3; font-size: 48px; flex: none; }
-.hero .txt { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-.tabs button { border: 0; background: none; padding: 11px 16px; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid transparent; white-space: nowrap; }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.back { border: 0; background: none; color: var(--accent); font-weight: 600; padding: 0; display: inline-flex; gap: 4px; align-items: center; margin-bottom: 14px; }
+.hero { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 22px; }
+.hero .img { width: 220px; aspect-ratio: 4/3; font-size: 52px; flex: none; }
+.hero .txt { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; padding: 3px; border-radius: 999px; background: var(--soft); margin-bottom: 26px; width: max-content; max-width: 100%; }
+.tabs button { border: 0; background: none; padding: 8px 16px; font-weight: 620; font-size: 14px; color: var(--ink-2); border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+.tabs button[aria-selected="true"] { color: var(--ink); background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.tabs.sub { margin-bottom: 20px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
-.fact { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.fact { padding: 16px 18px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); min-width: 0; }
 .fact h3 { margin-bottom: 4px; }
 .fact div { overflow-wrap: anywhere; }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px; align-items: start; }
 @media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.tag { padding: 2px 9px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
-.tag.no { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
+.tag { padding: 2px 10px; border-radius: 999px; background: var(--soft); font-size: 12.5px; color: var(--ink-2); }
+.tag.no { background: var(--bad-soft); color: var(--bad); }
 .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tbl th { text-align: left; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--line); }
-.tbl td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { text-align: left; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); padding: 8px 10px; border-bottom: .5px solid var(--line-2); }
+.tbl td { padding: 11px 10px; border-bottom: .5px solid var(--line); vertical-align: top; }
 .tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .scroll-x { overflow-x: auto; }
-.prop { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); }
+.prop { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: .5px solid var(--line); }
 .prop:first-child { border-top: 0; }
 .prop .pt { flex: 1; min-width: 0; }
 .prop .pt b { display: block; overflow-wrap: anywhere; }
 .md h1, .md h2, .md h3 { margin: 14px 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 16px; }
 .md p, .md ul { margin: 6px 0; } .md ul { padding-left: 20px; }
-.md table { border-collapse: collapse; font-size: 14px; } .md td, .md th { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.md table { border-collapse: collapse; font-size: 14px; } .md td, .md th { border: .5px solid var(--line-2); padding: 6px 10px; text-align: left; vertical-align: top; }
 
 /* Reiseplan */
-.day { border: 1px solid var(--line); border-radius: var(--r); padding: 16px; background: var(--bg); }
-.day.over { border-color: var(--accent); background: var(--accent-soft); }
+.day { border-radius: var(--r); padding: 18px; background: var(--card); box-shadow: var(--shadow); transition: background .2s; }
+.day.over { background: var(--accent-soft); }
 .day-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-.ent { display: flex; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); margin-bottom: 8px; cursor: grab; }
+.ent { display: flex; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--soft); margin-bottom: 8px; cursor: grab; }
 .ent.drag { opacity: .4; }
 .ent .tm { width: 52px; flex: none; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .ent .bd { flex: 1; min-width: 0; }
@@ -167,29 +173,72 @@ main { padding-top: 28px; }
 .check input { width: 18px; height: 18px; accent-color: var(--accent); }
 .check.done span { text-decoration: line-through; color: var(--ink-3); }
 
+/* Steuerzentrale */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; margin: 24px 0; }
+.kpi { border-radius: var(--r); padding: 18px 20px; background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; border: 0; text-align: left; transition: transform .3s var(--spring); }
+button.kpi:hover { transform: translateY(-3px); }
+.kpi b { font-size: 38px; line-height: 1.05; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.kpi span { color: var(--ink-3); font-size: 13.5px; font-weight: 550; }
+.kpi.hot b { color: var(--accent); }
+.lane { display: flex; flex-direction: column; gap: 0; }
+.lrow { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-top: .5px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; }
+.lrow:first-child { border-top: 0; }
+.lrow .dotimg { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex: none; }
+.lrow .lt { flex: 1; min-width: 0; }
+.lrow .lt b { display: block; overflow-wrap: anywhere; }
+.count { font-variant-numeric: tabular-nums; font-weight: 700; }
+.todo { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: .5px solid var(--line); }
+.todo:first-child { border-top: 0; }
+.todo .tb { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); font-size: 16px; }
+.todo .tx { flex: 1; min-width: 0; }
+.tx b, .lt b { display: block; }
+
+/* Deep Dive */
+.dd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+.dd { border-radius: var(--r); padding: 20px; background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dd h2 { font-size: 18px; }
+.dd p { font-size: 14.5px; color: var(--ink-2); }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 14px; }
+.kv dt { color: var(--ink-3); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+.ddh { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ddh .sp { flex: 1; }
+.sec { margin: 6px 0 -4px; }
+.notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--warn-soft); color: var(--warn); font-size: 14px; }
+.notice.info { background: var(--info-soft); color: var(--info); }
+.tl { display: flex; flex-direction: column; gap: 0; }
+.tl-d { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; position: relative; }
+.tl-d::before { content: ""; position: absolute; left: 27px; top: 34px; bottom: 0; width: 2px; background: var(--line-2); }
+.tl-d:last-child::before { display: none; }
+.tl-n { width: 56px; height: 56px; border-radius: 18px; background: var(--accent-soft); color: var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 750; line-height: 1.05; z-index: 1; }
+.tl-n small { font-size: 10.5px; font-weight: 600; opacity: .8; letter-spacing: .02em; }
+.tl-b { border-radius: 18px; background: var(--card); box-shadow: var(--shadow); padding: 14px 16px; min-width: 0; }
+.tl-it { display: flex; gap: 10px; padding: 6px 0; font-size: 14px; }
+.tl-it .tm { width: 46px; flex: none; color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 600; }
+
 /* Formulare */
-dialog { width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-dialog::backdrop { background: rgba(10,8,6,.5); }
-.dlg-h { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.dlg-b { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
-.dlg-f { position: sticky; bottom: 0; display: flex; gap: 10px; justify-content: flex-end; padding: 14px 20px; background: var(--bg); border-top: 1px solid var(--line); }
+dialog { width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 28px; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+dialog[open] { animation: in .3s var(--spring); }
+dialog::backdrop { background: rgba(0,0,0,.4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.dlg-h { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 18px 22px; background: var(--card); border-bottom: .5px solid var(--line); }
+.dlg-b { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.dlg-f { position: sticky; bottom: 0; display: flex; gap: 10px; justify-content: flex-end; padding: 14px 22px; background: var(--card); border-top: .5px solid var(--line); }
 .fs { display: flex; flex-direction: column; gap: 12px; }
 .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
 label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); min-width: 0; }
-.f input, .f select, .f textarea, .in { width: 100%; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--bg); font-weight: 400; color: var(--ink); min-width: 0; }
+.f input, .f select, .f textarea, .in { width: 100%; padding: 10px 14px; border: 0; border-radius: var(--r-s); background: var(--soft); font-weight: 400; color: var(--ink); min-width: 0; }
 .f textarea { min-height: 76px; resize: vertical; }
 .pick { display: flex; flex-wrap: wrap; gap: 8px; }
-.pick label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; font-weight: 500; font-size: 14px; cursor: pointer; }
+.pick label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: var(--soft); font-weight: 500; font-size: 14px; cursor: pointer; }
 .pick input { accent-color: var(--accent); }
 .hint { font-size: 13px; color: var(--ink-3); font-weight: 400; }
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; padding: 10px 18px; border-radius: 12px; background: var(--ink); color: var(--bg); box-shadow: var(--shadow-hover); max-width: calc(100vw - 32px); }
-.skel { border-radius: var(--r); background: linear-gradient(90deg, var(--soft), var(--line), var(--soft)); background-size: 200% 100%; animation: sh 1.3s linear infinite; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; padding: 11px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); box-shadow: var(--shadow-hover); max-width: calc(100vw - 32px); animation: in .3s var(--spring); }
+.skel { border-radius: var(--r); background: linear-gradient(90deg, var(--soft), var(--card), var(--soft)); background-size: 200% 100%; animation: sh 1.3s linear infinite; }
 @keyframes sh { to { background-position: -200% 0; } }
-@media (max-width: 560px) { .new-card .img { aspect-ratio: auto; height: 84px; flex-direction: row; gap: 12px; } .new-card .img .plus { width: 36px; height: 36px; } h1 { font-size: 24px; } .hero .img { width: 100%; } .nav button { padding: 10px; } .grid { gap: 24px 16px; } }
+@media (max-width: 560px) { .new-card .img { aspect-ratio: auto; height: 84px; flex-direction: row; gap: 12px; } .new-card .img .plus { width: 36px; height: 36px; } .hero .img { width: 100%; } .nav button { padding: 7px 11px; } .grid { gap: 26px 16px; } .brand span { display: none; } }
 </style>
 
 <div class="bar"><div class="bar-in wrap">
-  <div class="brand"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M2 16l20-8-4 12-6-4-4 4v-5z"/></svg>Urlaubs-Team</div>
+  <div class="brand"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M2 16l20-8-4 12-6-4-4 4v-5z"/></svg><span>Urlaubs-Team</span></div>
   <nav class="nav" id="nav" aria-label="Bereiche"></nav>
 </div></div>
 <main class="wrap" id="main"><div class="grid" style="margin-top:8px"><div class="skel" style="aspect-ratio:4/3"></div><div class="skel" style="aspect-ratio:4/3"></div><div class="skel" style="aspect-ratio:4/3"></div></div></main>
@@ -233,8 +282,8 @@ const hash = (s) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >
 const AVCOL = ['#d9534f', '#2f8f83', '#6a5acd', '#c27a1b', '#2b7bd0', '#8a5a9e'];
 
 /* ---------- Zustand ---------- */
-const S = { rw: false, who: 'Du', view: 'reisen', tripId: null, tab: 'uebersicht', menu: null,
-  trips: [], travelers: [], backlog: [], prices: [], vorschlaege: [], auftraege: [], digests: [], plan: null, versions: [], planVersions: [], ready: {},
+const S = { rw: false, who: 'Du', view: 'zentrale', dtab: store.get('dtab', 'gesundheit'), tripId: null, tab: 'uebersicht', menu: null,
+  trips: [], travelers: [], backlog: [], prices: [], vorschlaege: [], auftraege: [], digests: [], deepdive: [], plan: null, versions: [], planVersions: [], ready: {},
   f: Object.assign({ status: '', person: '', q: '', sort: 'updated', archiv: false }, store.get('filter', {})),
   bf: Object.assign({ status: '', typ: '', q: '' }, store.get('bfilter', {})) };
 let db = null, shellKey = '', raf = 0, dirty = false, subsTrip = [];
@@ -334,11 +383,11 @@ function draw() {
   const a = document.activeElement;
   if (a && a.closest && a.closest('#main') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !a.dataset.live) { dirty = true; return; }
   dirty = false;
-  $('#nav').innerHTML = [['reisen', 'Reisen'], ['backlog', 'Backlog'], ['leute', 'Mitreisende']].map(([k, n]) => `<button data-act="nav" data-v="${k}" ${((S.view === 'reise' ? 'reisen' : S.view) === k) ? 'aria-current="page"' : ''}>${n}</button>`).join('');
+  $('#nav').innerHTML = [['zentrale', 'Zentrale'], ['reisen', 'Reisen'], ['backlog', 'Backlog'], ['leute', 'Mitreisende']].map(([k, n]) => `<button data-act="nav" data-v="${k}" ${((S.view === 'reise' ? 'reisen' : S.view) === k) ? 'aria-current="page"' : ''}>${n}</button>`).join('');
   const key = S.view + ':' + (S.tripId || '') + ':' + (S.view === 'reise' ? S.tab : '');
   const V = S.view === 'reise' ? DETAIL : VIEWS[S.view];
   if (!V) return;
-  if (S.view === 'reise' && !trip(S.tripId) && S.ready.trips) { S.view = 'reisen'; return draw(); }
+  if (S.view === 'reise' && !trip(S.tripId) && S.ready.trips) { S.view = 'zentrale'; return draw(); }
   if (key !== shellKey) { shellKey = key; $('#main').innerHTML = '<div class="page">' + V.shell() + '</div>'; window.scrollTo(0, 0); }
   V.fill();
 }
@@ -348,6 +397,55 @@ const SKEL = '<div class="grid"><div class="skel" style="aspect-ratio:4/3"></div
 
 /* ===== Startseite: Kacheln ===== */
 const VIEWS = {};
+/* ===== Steuerzentrale: alle Reisen, Aufträge, Vorschläge und Fristen auf einen Blick ===== */
+const ART_NAME = { suche: 'Suche', optimieren: 'Optimieren', plan: 'Plan-Entwurf', freitext: 'Wunsch', 'plan-freitext': 'Plan-Wunsch', backlog: 'Backlog', deepdive: 'Deep Dive' };
+const dd = (tid) => S.deepdive.find((x) => x.id === tid) || null;
+const tage = (iso) => (iso ? Math.round((new Date(iso + 'T12:00:00') - new Date(heute() + 'T12:00:00')) / 86400000) : null);
+const wann = (n) => (n == null ? '' : n === 0 ? 'heute' : n === 1 ? 'morgen' : n === -1 ? 'gestern' : n > 0 ? 'in ' + n + ' Tagen' : 'vor ' + Math.abs(n) + ' Tagen');
+const wannMonat = (n) => (n == null ? '' : n > 60 ? 'in ca. ' + Math.round(n / 30) + ' Monaten' : wann(n));
+const zeitText = (t) => (t.zeitraum && t.zeitraum.fruehester_start ? `${dat(t.zeitraum.fruehester_start, true)} – ${dat(t.zeitraum.spaetester_rueckflug, true)}` : 'Zeitraum offen');
+const zielText = (t) => (t.ziel && t.ziel.text) || (t.ziel && t.ziel.modus === 'offen' ? 'Ziel offen' : 'Ziel offen');
+const emojiOf = (t) => t.emoji || EMOJI[(t.reiseart || [])[0]] || '🌍';
+
+function fristenAlle() {
+  const out = [];
+  S.trips.filter((t) => !t.archiviert).forEach((t) => {
+    ((dd(t.id) || {}).fristen || []).forEach((f) => { if (f.datum) out.push({ ...f, trip: t, n: tage(f.datum) }); });
+    (t.mitreisende || []).map(person).filter(Boolean).forEach((p) => {
+      const rueck = t.zeitraum && t.zeitraum.spaetester_rueckflug;
+      if (p.dokument_gueltig_bis && rueck && p.dokument_gueltig_bis < addDays(rueck, 182)) out.push({ datum: p.dokument_gueltig_bis, titel: 'Reisedokument von ' + p.name + ' prüfen', text: 'Gültig bis ' + dat(p.dokument_gueltig_bis) + '. Viele Länder verlangen 6 Monate Restgültigkeit ab Einreise.', trip: t, n: tage(p.dokument_gueltig_bis), doc: true });
+    });
+  });
+  return out.filter((f) => f.n != null && f.n >= -7).sort((a, b) => a.n - b.n);
+}
+VIEWS.zentrale = {
+  shell() { return `<div class="row"><h1>Zentrale</h1></div><p class="c-sub" id="z-sub" style="margin-top:6px"></p><div class="kpis" id="z-kpi"></div><div class="cols"><div class="stack"><div class="box" id="z-trips"></div></div><div class="stack"><div class="box" id="z-todo"></div><div class="box" id="z-jobs"></div></div></div>`; },
+  fill() {
+    const aktiv = S.trips.filter((t) => !t.archiviert);
+    const jobs = S.auftraege.filter((x) => x.status === 'offen');
+    const vs = S.vorschlaege.filter((v) => v.status === 'offen');
+    const fr = fristenAlle();
+    const naechste = aktiv.map((t) => ({ t, n: tage(t.zeitraum && t.zeitraum.fruehester_start) })).filter((x) => x.n != null && x.n >= 0).sort((a, b) => a.n - b.n)[0];
+    $('#z-sub').textContent = `Hallo ${S.who}. ${aktiv.length ? aktiv.length + (aktiv.length === 1 ? ' Reise' : ' Reisen') + ' in Planung' : 'Noch keine Reise angelegt'}${naechste ? ', nächster Aufbruch ' + wannMonat(naechste.n) + ' (' + naechste.t.titel + ')' : ''}.`;
+    $('#z-kpi').innerHTML = `<button class="kpi" data-act="nav" data-v="reisen"><b>${aktiv.length}</b><span>Reisen aktiv</span></button>
+      <div class="kpi ${vs.length ? 'hot' : ''}"><b>${vs.length}</b><span>Offene Vorschläge</span></div>
+      <div class="kpi ${jobs.length ? 'hot' : ''}"><b>${jobs.length}</b><span>Offene Aufträge</span></div>
+      <div class="kpi"><b>${fr[0] ? (fr[0].n < 0 ? '!' : fr[0].n) : '–'}</b><span>${fr[0] ? 'Tage bis „' + esc(fr[0].titel) + '“' : 'Keine Frist erfasst'}</span></div>`;
+    if (!S.ready.trips) { $('#z-trips').innerHTML = SKEL; return; }
+    $('#z-trips').innerHTML = `<div class="row"><h2>Reisen</h2><span class="sp"></span><button class="btn sm" data-act="nav" data-v="reisen">Alle ansehen</button></div><div class="lane" style="margin-top:8px">${aktiv.length ? aktiv.slice().sort((a, b) => (a.zeitraum?.fruehester_start || '9').localeCompare(b.zeitraum?.fruehester_start || '9')).map((t) => {
+      const p = preise(t.id), n = tage(t.zeitraum && t.zeitraum.fruehester_start), ov = vs.filter((v) => v.trip === t.id).length, oj = jobs.filter((x) => x.trip === t.id).length, d = dd(t.id);
+      return `<button class="lrow" data-act="open" data-id="${t.id}"><span class="dotimg" style="background:${GRADS[hash(t.id) % GRADS.length]}">${emojiOf(t)}</span><span class="lt"><b>${esc(t.titel)}</b><span class="meta">${esc(zielText(t))} · ${zeitText(t)}${n != null && n >= 0 ? ' · ' + wannMonat(n) : ''}</span><span class="row" style="gap:6px;margin-top:4px"><span class="status ${t.status === 'Beobachten' ? 'warn' : t.status === 'Buchungsreif' || t.status === 'Gebucht' ? 'ok' : t.status === 'Recherche' ? 'info' : ''}">${esc(t.status)}</span>${ov ? `<span class="status bad">${ov} Vorschlag${ov > 1 ? 'e' : ''}</span>` : ''}${oj ? `<span class="status warn">${oj} Auftrag${oj > 1 ? 'e' : ''}</span>` : ''}${d ? '<span class="status ok">Deep Dive</span>' : ''}</span></span><span class="price">${p.cur ? 'ab ' + eur(p.cur.preis_pp) : '<span class="meta">kein Preis</span>'}</span></button>`;
+    }).join('') : '<div class="empty" style="box-shadow:none"><b>Noch keine Reise</b><span>Lege unter „Reisen“ die erste Reise an.</span></div>'}</div>`;
+    const todos = [];
+    vs.forEach((v) => { const t = trip(v.trip); if (t) todos.push({ ic: '💡', t: 'Vorschlag prüfen: ' + v.titel, s: t.titel + (v.effekt ? ' · ' + v.effekt : ''), id: t.id, tab: 'uebersicht' }); });
+    fr.slice(0, 4).forEach((f) => todos.push({ ic: f.doc ? '🛂' : '⏰', t: f.titel, s: f.trip.titel + ' · ' + dat(f.datum) + ' (' + wann(f.n) + ')', id: f.trip.id, tab: f.doc ? 'uebersicht' : 'deepdive', dtab: 'wann' }));
+    aktiv.forEach((t) => { if (!dd(t.id) && S.ready.deepdive) todos.push({ ic: '🧭', t: 'Deep Dive für ' + t.titel + ' anfragen', s: 'Impfungen, Einreise, Alternativen, Aktivitäten, Zeitplan', id: t.id, tab: 'deepdive' }); if (!(t.zeitraum && t.zeitraum.fruehester_start)) todos.push({ ic: '📅', t: 'Zeitraum für ' + t.titel + ' festlegen', s: 'Ohne Zeitraum keine Fristen', id: t.id, tab: 'uebersicht' }); });
+    $('#z-todo').innerHTML = `<h2>Nächste Schritte</h2><div style="margin-top:6px">${todos.length ? todos.slice(0, 8).map((x) => `<button class="todo lrow" style="padding:12px 0" data-act="opentab" data-id="${x.id}" data-v="${x.tab}" ${x.dtab ? `data-dtab="${x.dtab}"` : ''}><span class="tb">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><span class="meta">${esc(x.s)}</span></span></button>`).join('') : '<p class="meta">Alles erledigt. Neue Schritte erscheinen hier.</p>'}</div>`;
+    const done = S.auftraege.filter((x) => x.status === 'erledigt').sort((a, b) => (b.datum || '').localeCompare(a.datum || '')).slice(0, 3);
+    const lab = (x) => ART_NAME[x.art] || 'Auftrag', tn = (x) => (trip(x.trip) || {}).titel || 'ohne Reise', ts = (x) => new Date(x.datum).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
+    $('#z-jobs').innerHTML = `<h2>Team</h2><p class="meta" style="margin:2px 0 8px">Das Team arbeitet nur auf Zuruf.</p>${jobs.length ? jobs.map((x) => `<div class="todo"><span class="tb">⏳</span><span class="tx"><b>${lab(x)}: ${esc(tn(x))}</b><span class="meta">angefragt ${ts(x)}</span></span></div>`).join('') : '<p class="meta">Keine offenen Aufträge.</p>'}${done.length ? `<h3 style="margin-top:10px">Zuletzt erledigt</h3>${done.map((x) => `<div class="todo"><span class="tb">✓</span><span class="tx"><b>${lab(x)}: ${esc(tn(x))}</b><span class="meta">${ts(x)}</span></span></div>`).join('')}` : ''}`;
+  },
+};
 VIEWS.reisen = {
   shell() {
     return `<div class="row"><h1>Reisen</h1><div class="sp"></div></div>
@@ -387,7 +485,7 @@ function card(t) {
 }
 
 /* ===== Detailansicht ===== */
-const TABS = [['uebersicht', 'Übersicht'], ['angebote', 'Angebote'], ['plan', 'Reiseplan'], ['backlog', 'Backlog'], ['verlauf', 'Verlauf']];
+const TABS = [['uebersicht', 'Übersicht'], ['deepdive', 'Deep Dive'], ['angebote', 'Angebote'], ['plan', 'Reiseplan'], ['backlog', 'Backlog'], ['verlauf', 'Verlauf']];
 const DETAIL = {
   shell() { return `<div id="dhead"></div><div class="tabs" role="tablist" id="dtabs"></div><div id="dbody">${TAB[S.tab].shell()}</div>`; },
   fill() {
@@ -427,7 +525,7 @@ TAB.uebersicht = {
     </div>${t.notizen ? `<div class="soft"><h3>Notizen</h3><p style="margin-top:6px;white-space:pre-wrap">${esc(t.notizen)}</p></div>` : ''}
     ${g.aktiv ? `<div class="box"><h3>Gruppenreise · Kosten</h3>${gruppe(t)}</div>` : ''}`;
     $('#u-people').innerHTML = `<div class="box"><h3>Mitreisende</h3>${leute.length ? leute.map((p) => `<div class="prop"><span class="av" style="margin:0;background:${AVCOL[hash(p.name) % AVCOL.length]}">${esc(initials(p.name))}</span><div class="pt"><b>${esc(p.name)}</b><span class="meta">${esc(p.beziehung)}${alter(p) != null ? ' · ' + alter(p) + ' J.' : ''}${p.dokument_gueltig_bis ? ' · Dokument bis ' + dat(p.dokument_gueltig_bis) : ''}</span>${p.dokument_gueltig_bis && z.spaetester_rueckflug && p.dokument_gueltig_bis < z.spaetester_rueckflug ? '<br><span class="status bad">Läuft vor der Rückreise ab</span>' : ''}</div></div>`).join('') : '<p class="meta" style="margin-top:6px">Noch niemand ausgewählt.</p>'}</div>`;
-    $('#u-opt').innerHTML = `${vs.length ? vs.map(vorschlag).join('') : '<p class="meta">Keine offenen Vorschläge. „Optimieren“ legt einen Auftrag ab, das Team prüft Alternativen und legt bis zu 3 Vorschläge hier ab.</p>'}${offen.length ? `<div class="stack" style="gap:6px">${offen.map((x) => `<div class="status warn">${({ suche: 'Suche', optimieren: 'Optimieren', plan: 'Plan-Entwurf', freitext: 'Wunsch', 'plan-freitext': 'Plan-Wunsch' }[x.art] || 'Auftrag')} angefragt ${new Date(x.datum).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}, Ergebnis folgt hier</div>`).join('')}</div>` : ''}`;
+    $('#u-opt').innerHTML = `${vs.length ? vs.map(vorschlag).join('') : '<p class="meta">Keine offenen Vorschläge. „Optimieren“ legt einen Auftrag ab, das Team prüft Alternativen und legt bis zu 3 Vorschläge hier ab.</p>'}${offen.length ? `<div class="stack" style="gap:6px">${offen.map((x) => `<div class="status warn">${(ART_NAME[x.art] || 'Auftrag')} angefragt ${new Date(x.datum).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}, Ergebnis folgt hier</div>`).join('')}</div>` : ''}`;
   },
 };
 function gruppe(t) {
@@ -504,6 +602,66 @@ function ent(e, di, ei) {
   <div class="row" style="gap:8px;margin-top:4px">${/^https?:\/\//.test(e.link || '') ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" class="meta">Link</a>` : ''}${e.ort ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.ort)}" target="_blank" rel="noopener noreferrer" class="meta">Karte: ${esc(e.ort)}</a>` : ''}</div></div>
   <div class="stack" style="gap:6px;align-items:flex-end"><span class="status ${e.status === 'gebucht' ? 'ok' : e.status === 'reserviert' ? 'info' : ''}">${esc(e.status || 'offen')}</span>${S.rw ? `<div class="row" style="gap:4px"><button class="btn sm" data-act="edent" data-d="${di}" data-e="${ei}" aria-label="Bearbeiten">${ico(I.edit)}</button><button class="btn sm danger" data-act="delent" data-d="${di}" data-e="${ei}" aria-label="Löschen">${ico(I.trash)}</button></div>` : ''}</div></div>`;
 }
+
+/* ===== Deep Dive: Gesundheit, Alternativen, Aktivitäten, Wann/Wo/Wie ===== */
+const DD_TABS = [['gesundheit', 'Gesundheit', '🩺'], ['alternativen', 'Alternativen', '🔀'], ['aktivitaeten', 'Aktivitäten', '🎡'], ['wann', 'Wann · Wo · Wie', '🗓️']];
+const quelleHtml = (x) => (x.quelle ? `<div class="meta">Quelle: ${/^https?:\/\//.test(x.link || x.url || '') ? `<a href="${esc(x.link || x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.quelle)}</a>` : esc(x.quelle)}${x.datum || x.stand ? ', Stand ' + dat(x.datum || x.stand) : ''}</div>` : '');
+const unsicherHtml = (x) => (x.unsicher ? '<span class="status warn">unsicher</span>' : '');
+const ddLeer = (t, was) => `<div class="empty"><b>${was} liegt noch nicht vor</b><span>Das Team recherchiert nur auf Zuruf. Mit dem Button legst du einen Auftrag an${S.rw ? ' und weckst die offene Claude-Sitzung' : ''}. Ergebnisse erscheinen hier mit Quelle und Stand.</span>${S.rw ? `<button class="btn primary" data-act="ddsuche" data-id="${t.id}">Deep Dive anfragen</button>` : ''}</div>`;
+const ddListe = (a) => (a && a.length ? `<ul style="margin:6px 0;padding-left:20px">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+const DD = {
+  gesundheit(t, d) {
+    const g = (d && d.gesundheit) || null;
+    const kinder = (t.mitreisende || []).map(person).filter((p) => p && alter(p) != null && alter(p) < 18);
+    const hinw = `<div class="notice"><span>⚠️</span><span><b>Keine medizinische Beratung.</b> Hier stehen nur Hinweise mit Quelle (Auswärtiges Amt, RKI, STIKO). Alles Markierte „unsicher“ stammt aus Suchergebnissen und wurde auf der Originalseite nicht geprüft. Impfplan bitte mit Reisemedizin oder Kinderarzt klären${kinder.length ? ', besonders für ' + kinder.map((p) => esc(p.name)).join(', ') + ' (' + kinder.map((p) => alter(p) + ' J.').join(', ') + ')' : ''}. Reisemedizin braucht oft 4 bis 6 Wochen Vorlauf.</span></div>`;
+    if (!g) return hinw + ddLeer(t, 'Gesundheit und Einreise');
+    const ZIEL = { Pflicht: 'bad', Empfohlen: 'warn', Prüfen: 'info', Nachweis: 'info' };
+    const ein = (g.einreise || []).map((e) => `<div class="dd"><div class="ddh"><h2>${esc(e.titel)}</h2><span class="sp"></span>${unsicherHtml(e)}</div><p>${esc(e.text)}</p>${e.fuer ? `<div class="meta">Gilt für: ${esc(e.fuer)}</div>` : ''}${quelleHtml(e)}</div>`).join('');
+    const imp = (g.impfungen || []).map((e) => `<div class="dd"><div class="ddh"><h2>${esc(e.name)}</h2><span class="sp"></span><span class="status ${ZIEL[e.status] || ''}">${esc(e.status || 'Prüfen')}</span>${unsicherHtml(e)}</div><p>${esc(e.text)}</p>${e.fuer ? `<div class="meta">Gilt für: ${esc(e.fuer)}</div>` : ''}${quelleHtml(e)}</div>`).join('');
+    const kd = (g.kind_hinweise || []).length ? `<div class="box"><h2>Besonders für Matteo</h2>${ddListe(g.kind_hinweise)}</div>` : '';
+    return `${hinw}${ein ? `<h3 class="sec">Einreise</h3><div class="dd-grid">${ein}</div>` : ''}${imp ? `<h3 class="sec">Impfungen und Vorsorge</h3><div class="dd-grid">${imp}</div>` : ''}${kd}${g.hinweis ? `<div class="soft"><p>${esc(g.hinweis)}</p></div>` : ''}${d.stand ? `<p class="meta">Zuletzt aktualisiert ${dat(d.stand)}</p>` : ''}`;
+  },
+  alternativen(t, d) {
+    const a = (d && d.alternativen) || [];
+    if (!a.length) return ddLeer(t, 'Der Vergleich der Alternativen');
+    return `<div class="dd-grid">${a.map((x) => `<div class="dd"><div class="ddh"><h2>${esc(x.ziel)}</h2><span class="sp"></span>${x.fit ? `<span class="status ${x.fit === 'hoch' ? 'ok' : x.fit === 'niedrig' ? 'bad' : 'warn'}">Passung ${esc(x.fit)}</span>` : ''}${unsicherHtml(x)}</div>
+      <dl class="kv">${x.reisezeit ? `<dt>Reisezeit</dt><dd>${esc(x.reisezeit)}</dd>` : ''}${x.preisrahmen ? `<dt>Preisrahmen</dt><dd>${esc(x.preisrahmen)}</dd>` : ''}${x.anreise ? `<dt>Anreise</dt><dd>${esc(x.anreise)}</dd>` : ''}${x.wetter ? `<dt>Wetter</dt><dd>${esc(x.wetter)}</dd>` : ''}</dl>
+      ${(x.pro || []).length ? `<div><h3>Dafür</h3>${ddListe(x.pro)}</div>` : ''}${(x.contra || []).length ? `<div><h3>Dagegen</h3>${ddListe(x.contra)}</div>` : ''}${quelleHtml(x)}</div>`).join('')}</div>`;
+  },
+  aktivitaeten(t, d) {
+    const a = (d && d.aktivitaeten) || [];
+    if (!a.length) return ddLeer(t, 'Die Aktivitätenliste');
+    const orte = [...new Set(a.map((x) => x.ort || 'Allgemein'))];
+    const fk = S.ddkat || '';
+    const kats = [...new Set(a.map((x) => x.kategorie).filter(Boolean))];
+    return `<div class="chips">${['', ...kats].map((k) => `<button class="chip" data-act="ddkat" data-v="${esc(k)}" aria-pressed="${fk === k}">${esc(k || 'Alle')}</button>`).join('')}</div>${orte.map((o) => {
+      const l = a.filter((x) => (x.ort || 'Allgemein') === o && (!fk || x.kategorie === fk)); if (!l.length) return '';
+      return `<h3 class="sec">${esc(o)}</h3><div class="dd-grid">${l.map((x) => `<div class="dd"><div class="ddh"><h2>${esc(x.titel)}</h2><span class="sp"></span>${x.kategorie ? `<span class="tag">${esc(x.kategorie)}</span>` : ''}${unsicherHtml(x)}</div>${x.text ? `<p>${esc(x.text)}</p>` : ''}
+        <dl class="kv">${x.alter ? `<dt>Alter</dt><dd>${esc(x.alter)}</dd>` : ''}${x.dauer ? `<dt>Dauer</dt><dd>${esc(x.dauer)}</dd>` : ''}${x.kosten ? `<dt>Kosten</dt><dd>${esc(x.kosten)}</dd>` : ''}${x.wetter ? `<dt>Wetter</dt><dd>${esc(x.wetter)}</dd>` : ''}${x.oeffnung ? `<dt>Öffnung</dt><dd>${esc(x.oeffnung)}</dd>` : ''}${x.buchung ? `<dt>Buchung</dt><dd>${esc(x.buchung)}</dd>` : ''}</dl>${quelleHtml(x)}</div>`).join('')}</div>`;
+    }).join('')}`;
+  },
+  wann(t, d) {
+    const fr = ((d && d.fristen) || []).filter((f) => f.datum).map((f) => ({ ...f, n: tage(f.datum) })).sort((a, b) => a.datum.localeCompare(b.datum));
+    const p = S.plan, tg = (p && p.tage) || [], start = t.zeitraum && t.zeitraum.fruehester_start;
+    const MARK = { anreise: '✈️', 'rückreise': '✈️', transfer: '🚐', 'check-in': '🛏️', hotel: '🛏️', restaurant: '🍽️' };
+    const frH = fr.length ? `<div class="box"><h2>Fristen und Buchungsfenster</h2><div style="margin-top:6px">${fr.map((f) => `<div class="todo"><span class="tb">${f.n != null && f.n < 0 ? '✓' : '⏰'}</span><span class="tx"><b>${esc(f.titel)}</b><span class="meta">${dat(f.datum)} · ${wann(f.n)}</span>${f.text ? `<div style="font-size:14px">${esc(f.text)}</div>` : ''}${quelleHtml(f)}</span></div>`).join('')}</div></div>` : '';
+    const zeit = tg.length ? `<div class="tl">${tg.map((day, i) => {
+      const es = (day.eintraege || []).slice().sort((a, b) => (a.zeit || '99').localeCompare(b.zeit || '99'));
+      return `<div class="tl-d"><div class="tl-n"><span>${i + 1}</span><small>${start ? dat(addDays(start, i), true) : 'Tag'}</small></div><div class="tl-b">${es.length ? es.map((e) => `<div class="tl-it"><span class="tm">${esc(e.zeit || '')}</span><span>${MARK[String(e.kategorie || '').toLowerCase()] || '•'} <b>${esc(e.titel)}</b>${e.ort ? `<span class="meta"> · ${esc(e.ort)}</span>` : ''}${e.status ? ` <span class="status ${e.status === 'gebucht' ? 'ok' : e.status === 'reserviert' ? 'info' : ''}">${esc(e.status)}</span>` : ''}${e.notiz ? `<div class="meta">${esc(e.notiz)}</div>` : ''}</span></div>`).join('') : '<span class="meta">Noch nichts geplant</span>'}</div></div>`;
+    }).join('')}</div>` : `<div class="empty"><b>Noch kein Reiseplan</b><span>Der Zeitstrahl entsteht aus dem Reiseplan.</span>${S.rw ? `<button class="btn" data-act="tab" data-v="plan">Zum Reiseplan</button>` : ''}</div>`;
+    const tr = (d && d.transfers) || [];
+    const trH = tr.length ? `<div class="box"><h2>Anreise und Transfers</h2>${tr.map((x) => `<div class="prop"><div class="pt"><b>${esc(x.titel)}</b><span class="meta">${[x.strecke, x.dauer, x.kosten].filter(Boolean).map(esc).join(' · ')}</span>${x.text ? `<div style="font-size:14px">${esc(x.text)}</div>` : ''}${quelleHtml(x)}</div>${unsicherHtml(x)}</div>`).join('')}</div>` : '';
+    return `${frH}${trH}${zeit}${!fr.length && !tr.length && !d ? ddLeer(t, 'Fristen und Transfers') : ''}`;
+  },
+};
+TAB.deepdive = {
+  shell() { return '<div class="tabs sub" role="tablist" id="dd-tabs"></div><div class="stack" id="dd-body"></div>'; },
+  fill(t) {
+    const d = dd(t.id), k = S.dtab;
+    $('#dd-tabs').innerHTML = DD_TABS.map(([id, n, e]) => `<button role="tab" data-act="dtab" data-v="${id}" aria-selected="${k === id}">${e} ${n}</button>`).join('');
+    $('#dd-body').innerHTML = (DD[k] || DD.gesundheit)(t, d);
+  },
+};
 
 TAB.backlog = {
   shell() { return backlogShell(true); },
@@ -654,6 +812,10 @@ function entForm(di, ei) {
 /* ---------- Aktionen ---------- */
 function openTrip(id, tab) { S.view = 'reise'; S.tripId = id; S.tab = tab || 'uebersicht'; S.menu = null; watchTrip(id); render(); }
 const A = {
+  opentab(el) { openTrip(el.dataset.id, el.dataset.v); if (el.dataset.dtab) { S.dtab = el.dataset.dtab; store.set('dtab', S.dtab); } },
+  dtab(el) { S.dtab = el.dataset.v; store.set('dtab', S.dtab); render(); },
+  ddkat(el) { S.ddkat = el.dataset.v; render(); },
+  ddsuche(el) { const t = trip(el.dataset.id); if (t) startSuche(t.id, t.titel, 'Deep Dive: Gesundheit und Einreise, Alternativen, Aktivitäten, Fristen und Transfers', 'deepdive'); },
   nav(el) { S.view = el.dataset.v; S.tripId = null; S.menu = null; subsTrip.forEach((u) => u()); subsTrip = []; shellKey = ''; render(); },
   tab(el) { S.tab = el.dataset.v; render(); },
   fstatus(el) { S.f.status = el.dataset.v; store.set('filter', S.f); render(); },
@@ -824,7 +986,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.menu) 
   db = await claude.use('db').catch(() => null);
   if (!db) { $('#main').innerHTML = '<div class="empty"><b>Anmeldung nötig</b><span>Öffne den Link in claude.ai und melde dich an, damit deine Reisen geladen werden.</span></div>'; return; }
   try { const w = u && (await u.can('data.write')); S.rw = w === false ? false : true; } catch { S.rw = true; }
-  ['trips', 'travelers', 'backlog', 'prices', 'vorschlaege', 'auftraege', 'digests'].forEach((c) => watch(c, { prices: 'prices' }[c] || c));
+  ['trips', 'travelers', 'backlog', 'prices', 'vorschlaege', 'auftraege', 'digests', 'deepdive'].forEach((c) => watch(c, { prices: 'prices' }[c] || c));
   render();
 })();
 </script>
